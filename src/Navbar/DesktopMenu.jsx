@@ -1,9 +1,10 @@
 import react from 'react';
+import { cn } from '@TailwindMerge';
 
 export default function DesktopMenu() {
     return (
         <nav className="hidden md:flex justify-center items-center gap-4 right-0 mr-3.5">
-            {/* Bentuk : }
+            
             {/* Struktur : |Icon| Text */}
             <div className="flex gap-2 h-7 w-24 bg-slate-900 text-white text-sm rounded-full items-center justify-center shadow-md hover:scale-105 transition-all duration-500">
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="size-4">
