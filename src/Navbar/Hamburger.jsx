@@ -44,7 +44,7 @@ export default function Hamburger() {
                     "mr-3.5", 
                     // Animasi
                     "origin-top transition-all duration-700 ease-in-out transform",
-                    isOpen 
+                    isOpen
                         ? "scale-y-100 opacity-100 pointer-events-auto" // True
                         : "scale-y-0 opacity-0 pointer-events-none" // False
                     )}>
@@ -77,7 +77,6 @@ export default function Hamburger() {
                             )}> Home
                         </div>
                     </div> {/* Container Grid */}
-
                   </div>
                 </div>
             </nav>
