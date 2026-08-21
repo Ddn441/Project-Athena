@@ -1,4 +1,3 @@
-import react from "react";
 import Hamburger from "./Hamburger.jsx";
 import MainIcon from "./MainIcon.jsx";
 import DekstopMenu from "./DesktopMenu.jsx";
