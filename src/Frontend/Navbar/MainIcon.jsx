@@ -1,5 +1,3 @@
-import react from "react";
-
 export default function MainIcon() {
     return (
         <div className="h-7 mt-2.5 ml-4 md:h-9 md:w-40 flex items-center">
