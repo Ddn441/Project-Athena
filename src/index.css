@@ -1,1 +1,21 @@
 @import "tailwindcss";
+
+/*Untuk animasi judul produk di bawah banner*/
+
+@keyframes ProductTitlePageGradient {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+#animate-title {
+    background: linear-gradient(90deg,#000000 0%, #585858 40%, #585858 60%, #000000 100%);
+    background-size: 200% 100%;
+    animation: ProductTitlePageGradient 10s ease-in-out infinite;
+}
