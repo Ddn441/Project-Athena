@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { cn } from "@TailwindMerge"; 
+import { cn } from "@TailwindMerge";
 
 const componentProduct = [
   {
@@ -17,25 +17,24 @@ export default function ProductCard() {
 
   return (
     <div className="container mt-12 px-8 md:px-16">
-      {/* Grid Utama Kartu Produk */}
+      {/* Grid Kartu Produk (1 kolom mobile, 2 tablet, 3 desktop) */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {componentProduct.map((card, index) => (
           <div
             key={card.id || index}
             onClick={() => setSelectedProduct(card)}
-            className={cn(
-              // 1. Styling Border, Background, & Efek Hover Kartu
-              "border border-gray-400 bg-white cursor-pointer overflow-hidden transition-all duration-300 ease-in-out hover:scale-[1.03] hover:shadow-xl",
-              
-              // 2. Custom Rounded: Atas Besar (3xl), Bawah Kecil-Sedang (md)
-              "rounded-t-3xl rounded-b-3xl",
-              
-              // 3. Responsive Layout: Mobile = Gambar Kiri (Row) | Desktop = Gambar Atas (Col)
-              "flex flex-row md:flex-col"
+            className= {cn(
+              "flex flex-col mx-auto",
+              "h-auto w-[80%] md:w-full",
+              "bg-gray-400",
+              "border border-gray-400",
+              "rounded-t-3xl rounded-b-md",
+              "overflow-hidden cursor-pointer",
+              "transition-transform duration-300 hover:scale-[1.02] hover:shadow-lg"
             )}
           >
-            {/* ATUR GAMBAR*/}
-            <div className="w-2/5 md:w-full h-32 md:h-48 shrink-0 bg-gray-300"> {/* Atur Tinggi */}
+            {/* 1. Gambar (Atas, tanpa padding) */}
+            <div className="w-full h-42.5 md:h-52.5 bg-gray-300 shrink-0">
               <img
                 src={card.image}
                 alt={card.name}
@@ -43,54 +42,49 @@ export default function ProductCard() {
               />
             </div>
 
-            {/* TEKS: Padding internal */}
-            <div className="w-3/5 md:w-full p-3 md:p-4 flex flex-col justify-between">
-              <div>
-                <h3 className="font-bold text-base md:text-lg text-gray-900 line-clamp-1">
-                  {card.name}
-                </h3>
-                <p className="text-sm text-gray-800 mt-1 line-clamp-2 md:line-clamp-3">
-                  {card.desc}
-                </p>
-              </div>
+            {/* 2 & 3. Judul dan Deskripsi (Bawah, dengan padding) */}
+            <div className="p-4 flex flex-col gap-1">
+              <h3 className="font-bold text-lg text-gray-900 line-clamp-1">
+                {card.name}
+              </h3>
+              <p className="text-sm text-gray-800 line-clamp-2">
+                {card.desc}
+              </p>
             </div>
           </div>
         ))}
       </div>
 
-      {/* FLOATING CARD MODAL (Animasi Framer Motion) */}
+      {/* MODAL POP-UP (Framer Motion) */}
+      {/* Latar belakang card (blury) */}
       <AnimatePresence>
         {selectedProduct && (
-          /* Background Backdrop Overlay (Fade In / Fade Out) */
           <motion.div
-            key="modal-backdrop"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.50, ease: "easeInOut" }}
+            transition={{ duration: 0.2 }}
             className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4"
             onClick={() => setSelectedProduct(null)}
           >
-            {/* Pop-up Card Content (Fade + Scale + Slide Vertikal) */}
-            <motion.div
-              key="modal-card"
-              initial={{ opacity: 0, scale: 0.9, y: 20 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.9, y: 20 }}
-              transition={{ duration: 0.25, ease: "easeOut" }}
-              className="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl relative border border-gray-200"
+            {/* POPUP > MAIN CARD */}
+            {/*CARD: Ketika diklik, mengatur tinggi dan lebar*/}
+            <motion.div 
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.95 }}
+              transition={{ duration: 0.2, ease: "easeOut" }}
+              className="bg-white rounded-t-[29px] md:rounded-t-[60px] rounded-b-md w-[70%] h-[60%] md:w-[70%] md:h-[50%] lg:w-137.5 lg:h-142.5 overflow-auto shadow-2xl relative"
               onClick={(e) => e.stopPropagation()}
             >
-              {/* Tombol Close (X) */}
               <button
                 onClick={() => setSelectedProduct(null)}
-                className="absolute top-3 right-3 bg-black/50 hover:bg-black/80 text-white rounded-full w-8 h-8 flex items-center justify-center z-10 transition-colors"
+                className="absolute right-3.5 top-3.5 md:top-5 md:right-6.75 bg-black/40 hover:bg-black/70 text-white rounded-full w-8 h-8 flex items-center justify-center z-10 transition-colors"
               >
                 ✕
               </button>
 
-              {/* Gambar Pop-up */}
-              <div className="w-full h-56 bg-gray-200">
+              <div className="w-full h-52 bg-gray-200">
                 <img
                   src={selectedProduct.image}
                   alt={selectedProduct.name}
@@ -98,7 +92,6 @@ export default function ProductCard() {
                 />
               </div>
 
-              {/* Detail Teks Lengkap */}
               <div className="p-6">
                 <h2 className="text-xl font-bold text-gray-900">
                   {selectedProduct.name}
