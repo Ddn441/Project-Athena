@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@TailwindMerge";
 
@@ -9,31 +9,59 @@ const componentProduct = [
     name: "Ayam karkas",
     desc: "Deskripsi, ini adalah ayam karkas segar pilihan terbaik...",
     specs: "Bobot: xx kg bentuk: utuh dengan organ"
+  },
+  {
+    id: 2,
+    image: "URL_GAMBAR",
+    name: "Ayam Parting",
+    desc: "Parting ayam yang terdiri atas organ dalam dan paha berikut sayap dan lainnya",
+    specs: "Bobot: variasi bentuk: bervariasi"
+  },
+  {
+    id: 3,
+    image: "URL_GAMBAR",
+    name: "Kulit ayam",
+    desc: "Kulit ayam pilihan, mengandung kolagen dan sangat cocok untuk penyuka rasa umami",
+    specs: "Bobot: per 1 kg bentuk: bervariasi"
   }
 ];
+
 
 export default function ProductCard() {
   const [selectedProduct, setSelectedProduct] = useState(null);
 
+  // useEffect biar laman gak scroll pas user swipe blury
+  // [Tembak DOM TREE dan set selectedProd(!null) === hidden]
+  // return mengembalikan nilai awal pasca render !null
+  useEffect(() => {
+    document.body.style.overflow = selectedProduct ? "hidden" : "";
+
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [selectedProduct]);
+
   return (
-    <div className="container mt-12 px-8 md:px-16">
-      {/* Grid Kartu Produk (1 kolom mobile, 2 tablet, 3 desktop) */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {componentProduct.map((card, index) => (
+    <div className="container mt-12 mx-auto md:px-16">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-y-14 md:gap-x-10 md:gap-y-10">
+        {componentProduct.map((card, index) => ( //Index: jaga-jaga kalau array plenger
+          
+          // CARD : TIDAK DIKLIK
+          // Pengaturan kartu 
           <div
             key={card.id || index}
             onClick={() => setSelectedProduct(card)}
             className= {cn(
-              "flex flex-col mx-auto",
-              "h-auto w-[80%] md:w-full",
-              "bg-gray-400",
-              "border border-gray-400",
-              "rounded-t-3xl rounded-b-md",
+              "flex flex-col mx-auto", // layout (flex kebawah)
+              "h-auto w-[80%] md:w-full", // Ukuran tinggi dan lebar kartu
+              "bg-gray-400", // Warna kotak tulisan
+              "border border-gray-400", // Warna garis 
+              "rounded-t-3xl rounded-b-md", // Lengkungan pojok atas | pojok bawah
               "overflow-hidden cursor-pointer",
-              "transition-transform duration-300 hover:scale-[1.02] hover:shadow-lg"
+              "transition-transform duration-300 md:hover:scale-[1.02] md:hover:shadow-lg active:scale-80"
             )}
           >
-            {/* 1. Gambar (Atas, tanpa padding) */}
+            {/* Gambar ketika card gak diklik */}
             <div className="w-full h-42.5 md:h-52.5 bg-gray-300 shrink-0">
               <img
                 src={card.image}
@@ -59,14 +87,16 @@ export default function ProductCard() {
       {/* Latar belakang card (blury) */}
       <AnimatePresence>
         {selectedProduct && (
+          // Efek blur (Ketika kartu diklik)
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4"
-            onClick={() => setSelectedProduct(null)}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 overscroll-none"
+            onClick={() => setSelectedProduct(null)} // Tutup kartu ketika user klik area blur = [kembalikan state ke Null]
           >
+            
             {/* POPUP > MAIN CARD */}
             {/*CARD: Ketika diklik, mengatur tinggi dan lebar*/}
             <motion.div 
@@ -75,7 +105,7 @@ export default function ProductCard() {
               exit={{ opacity: 0, scale: 0.95 }}
               transition={{ duration: 0.2, ease: "easeOut" }}
               className="bg-white rounded-t-[29px] md:rounded-t-[60px] rounded-b-md w-[70%] h-[60%] md:w-[70%] md:h-[50%] lg:w-137.5 lg:h-142.5 overflow-auto shadow-2xl relative"
-              onClick={(e) => e.stopPropagation()}
+              onClick={(e) => e.stopPropagation()} // Card tidak menutup ketika diklik = [cegah even melebar ke parent dengan setPropagation()]
             >
               <button
                 onClick={() => setSelectedProduct(null)}
@@ -84,7 +114,7 @@ export default function ProductCard() {
                 ✕
               </button>
 
-              <div className="w-full h-52 bg-gray-200">
+              <div className="w-full h-40 md:h-52 bg-gray-200">
                 <img
                   src={selectedProduct.image}
                   alt={selectedProduct.name}
