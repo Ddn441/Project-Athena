@@ -38,7 +38,7 @@ export default function Hamburger() {
             <nav className="md:hidden relative"> 
                 <button 
                 onClick={toggleMenu} 
-                className ="bg-gray-600 w-9 h-6 p-3.5 text-white relative rounded-sm mr-4 mt-2.5">
+                className ="bg-gray-600 w-9 h-6 p-3.5 text-white relative rounded-sm mr-4 mt-3.5">
                     <div className="absolute top-1.75 inset-x-1.5 ml-[1/4px]">
 
                         <span className={`block w-6 h-0.5 bg-white mb-1
