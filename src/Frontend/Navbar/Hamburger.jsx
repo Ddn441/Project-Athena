@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useEffect, useState } from "react";
 import { cn } from "@TailwindMerge";
 import { NavLink, useLocation } from "react-router-dom";
 
@@ -32,10 +32,26 @@ const NavMenu =[
 
 export default function Hamburger() { 
     const [isOpen, setIsOpen] = useState(false); 
-    const toggleMenu = () => {setIsOpen(!isOpen)};
-    const location = useLocation();
+    const navigationReference = useRef(null);
+    const toggleMenu = () => {
+        setIsOpen((previous) => !previous)};
+    
+    useEffect(() => {
+        const isOnclickOutside = (happened) => {
+            if(navigationReference.current && 
+                !navigationReference.current.contains(happened.target)) {
+                setIsOpen(false);
+            }
+        };
+            document.addEventListener("mousedown", isOnclickOutside);
+
+                return() => {
+                    document.removeEventListener("mousedown", isOnclickOutside);
+                };
+    }, []);
+
         return ( 
-            <nav className="md:hidden relative"> 
+            <nav ref={navigationReference} className="md:hidden relative"> 
                 <button 
                 onClick={toggleMenu} 
                 className ="bg-gray-600 w-9 h-6 p-3.5 text-white relative rounded-sm mr-4 mt-3.5">
@@ -79,12 +95,11 @@ export default function Hamburger() {
                     )}>
                   {/* ISI MENU HAMBURGER */}
                   {NavMenu.map((menu) => {
-                    const activeMenu = location.pathname === menu.path;
                     return (
                         <NavLink
                             key={menu.id}
                             to={menu.path}
-                            onClick={activeMenu} 
+                            onClick={() => setIsOpen(false)}
                             className={cn(
                             "relative",
                             "bg-black w-full h-7 rounded-full",
