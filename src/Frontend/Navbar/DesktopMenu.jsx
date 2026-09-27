@@ -1,3 +1,4 @@
+import { useLayoutEffect, useRef, useState } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { cn } from '@TailwindMerge';
@@ -32,9 +33,41 @@ const NavMenu = [
 
 export default function DesktopMenu() {
     const location = useLocation();
+    const navRef = useRef(null);
+    const linkRefs = useRef({});
+    const [capsule, setCapsule] = useState({ x: 0, width: 0 });
+
+    useLayoutEffect(() => {
+        const updateCapsule = () => {
+            const activeLink = linkRefs.current[location.pathname];
+
+            if(!navRef.current || !activeLink) return;
+
+            setCapsule({
+                x: activeLink.offsetLeft,
+                width: activeLink.offsetWidth,
+            });
+        };
+    updateCapsule();
+
+    const observer = new ResizeObserver(updateCapsule);
+    if(navRef.current) observer.observe(navRef.current);
+
+     return () => observer.disconnect();
+            }, [location.pathname]);
 
     return (
-        <nav className="hidden md:flex justify-center items-center gap-4 right-0 mr-3.5">
+        <nav ref={navRef}
+        className="relative hidden md:flex justify-center items-center gap-4 right-0 mr-3.5"
+        >
+            <motion.span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-y-0 left-0 rounded-full bg-zinc-800 h-9 mt-2.5"
+                initial={false}
+                animate={{ x: capsule.x, width: capsule.width}}
+                transition={{ type: "spring", stiffness: 380, damping: 80 }}
+                />
+
             {NavMenu.map((menu) => {
                 const active = location.pathname === menu.path;
 
@@ -42,23 +75,16 @@ export default function DesktopMenu() {
                         <NavLink
                             key={menu.id}
                             to={menu.path}
+                            ref={(node) => {
+                                linkRefs.current[menu.path] = node;
+                            }}
                             className = {cn(
-                            "relative flex items-center justify-center gap-2 p-2 rounded-full text-sm",
-                            "hover:scale-105 transition-all duration-500",
+                            "relative z-10 flex items-center justify-center gap-2 p-2 rounded-full text-sm",
+                            "hover:scale-110 transition-transform duration-300",
                             active 
                                 ? "text-white"
                                 : "text-black"
                             )}>
-                            
-                            {active && (
-                                <motion.div 
-                                    layoutId= 'moving-capsule'
-                                    className= {cn(
-                                        "absolute bg-zinc-800 h-auto w-auto rounded-full", 
-                                        "text-white  inset-0")} 
-                                    transition={{type:"spring", stiffness: 380, damping: 80}}
-                                />
-                            )}
                             <span className='relative z-10'>{menu.icon}</span>
                             <span className='relative z-10'>{menu.label}</span>
                         </NavLink>
