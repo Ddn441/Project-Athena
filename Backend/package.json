@@ -12,12 +12,18 @@
   "keywords": [],
   "dependencies": {
     "cors": "^2.8.6",
-    "dotenv": "^18.0.3",
+    "cross-spawn": "^7.0.6",
+    "dotenv": "^18.0.6",
     "express": "^5.2.1",
-    "express-rate-limit": "^8.7.0",
-    "mongoose": "^9.10.2"
+    "express-rate-limit": "^8.7.1",
+    "got": "^16.0.0",
+    "mongoose": "^9.11.0"
   },
   "devDependencies": {
     "nodemon": "^3.1.14"
+  },
+  "overrides": {
+    "chokidar": "5.0.0",
+    "braces": "3.0.3"
   }
 }
