@@ -1,6 +1,6 @@
 import { useRef, useEffect, useState } from "react";
 import { cn } from "@TailwindMerge";
-import { NavLink, useLocation } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 
 const NavMenu =[
     { id: "Home", label: "Home", path: "/home", icon: (
@@ -34,22 +34,22 @@ export default function Hamburger() {
     const [isOpen, setIsOpen] = useState(false); 
     const navigationReference = useRef(null);
     const toggleMenu = () => {
-        setIsOpen((previous) => !previous)};
+        setIsOpen((previousValue) => !previousValue)};
     
     useEffect(() => {
-        const isOnclickOutside = (happened) => {
+        const isOnclickOutside = (event) => {
             if(navigationReference.current && 
-                !navigationReference.current.contains(happened.target)) {
+                !(navigationReference.current.contains(event.target))) {
                 setIsOpen(false);
             }
         };
             document.addEventListener("mousedown", isOnclickOutside);
 
-                return() => {
+                return () => {
                     document.removeEventListener("mousedown", isOnclickOutside);
                 };
     }, []);
-
+    
         return ( 
             <nav ref={navigationReference} className="md:hidden relative"> 
                 <button 
@@ -93,12 +93,13 @@ export default function Hamburger() {
                         ? "scale-y-100 opacity-100 pointer-events-auto" // True
                         : "scale-y-0 opacity-0 pointer-events-none ease-out" // False
                     )}>
+
                   {/* ISI MENU HAMBURGER */}
                   {NavMenu.map((menu) => {
                     return (
-                        <NavLink
+                        <NavLink // Properti milik React Router <NavLink>
                             key={menu.id}
-                            to={menu.path}
+                            to={menu.path} // Redirect ke properti path di variabel NavMenu
                             onClick={() => setIsOpen(false)}
                             className={cn(
                             "relative",
