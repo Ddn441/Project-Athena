@@ -34,9 +34,9 @@ const NavMenu = [
 export default function DesktopMenu() {
     const location = useLocation();
     const navRef = useRef(null);
-    const linkRefs = useRef({});
+    const linkRefs = useRef({}); 
     const [capsule, setCapsule] = useState({ x: 0, width: 0 });
-
+    
     useLayoutEffect(() => {
         const updateCapsule = () => {
             const activeLink = linkRefs.current[location.pathname];
