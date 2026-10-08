@@ -16,7 +16,7 @@ export default function HomeHeader() {
         )}>
             <div className={cn(
                 "contents md:flex md:justify-start md:flex-col",
-                "md:mt-7.5 xl:mt-15", 
+                "md:mt-4 xl:mt-15", 
                 "max-sm:gap-y-0 sm:gap-y-0 md:gap-y-6 lg:gap-y-8")}>
             <h2 className={cn(
                 "max-sm:mt-5 max-md:mt-5 md:mt-3",
@@ -25,7 +25,7 @@ export default function HomeHeader() {
             
             <p className={cn(
                 "max-sm:row-start-3 sm:row-start-3 md:row-start-2", //Posisi grid untuk mobile (max-sm) & Tablet (sm)
-                "max-sm:text-[18px] md:text-[20px] lg:text-[20px]", //Ukuran teks untuk mobile (max-sm) & Tablet (sm)
+                "max-sm:text-2xl md:text-[16px] lg:text-[22.5px] xl:text-[27px]", //Ukuran teks untuk mobile (max-sm) & Tablet (sm)
                 "max-sm:mb-4 sm:pb-6 md:pb-3 max-sm:px-5"
             )}>
                 Kami selalu berkomitmen untuk memberikan produk terbaik kami.
@@ -35,7 +35,7 @@ export default function HomeHeader() {
             </div>
 
             <div className="max-sm:row-start-2 sm:row-start-2 md:col-start-2 md:row-start-1 lg:mt-8 md:pb-0 md:mb-0">
-            <img src="./home_header.png" className="max-sm:scale-80 sm:scale-90 md:scale-100"/>
+            <img src="./home_header.png" className="max-sm:scale-80 sm:scale-90 md:scale-100 lg:ml-4 xl:ml-10"/>
             </div>
         </div>
     </div>
