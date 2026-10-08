@@ -55,7 +55,7 @@ export default function Home_body() {
                 )}>
                     <h2 className={cn(
                         //Untuk mobile layar kecil
-                        "max-sm:text-6xl font-bold sm:text-[30px] max-sm:ml-auto sm:ml-auto md:ml-5 max-lg:ml-5",
+                        "max-sm:text-6xl font-bold sm:text-[30px] max-sm:ml-auto sm:ml-4.5",
                         //Untuk laptop
                         "lg:text-5xl lg:mt-4"
 
