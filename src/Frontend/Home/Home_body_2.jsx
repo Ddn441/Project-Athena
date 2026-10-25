@@ -18,7 +18,7 @@ export default function Home2() {
                 //Margin
                 "max-sm:mt-4 sm:mt-4 md:mt-8",
 
-                "md:bg-amber-600 md:mx-5"
+                "md:bg-blue-300 md:mx-5"
 
             )}>
                 {/* Grid 1 (khusus Mobile) >> Judul */}
@@ -59,8 +59,8 @@ export default function Home2() {
                 {/* Grid 2 (khusus Desktop) >> Judul dan Dekripsi */}
                 <div className="max-sm:hidden sm:hidden md:block md:col-start-2">
                     <div className="grid grid-rows-[auto_auto] md:gap-y-3">
-                        <h2 className="max-lg:text-4xl text-5xl font-bold mt-6 ml-3">Sejak 2018 berdedikasi untuk memberikan produk terbaik</h2>
-                        <p className="md:text-sm lg:text-xl xl:text-3xl p-3">
+                        <h2 className="md:text-4xl lg:text-5xl xl:text-6xl font-bold mt-6 ml-3">Sejak 2018 berdedikasi untuk memberikan produk terbaik</h2>
+                        <p className="md:text-sm lg:text-xl xl:text-[28px] p-3 mb-4">
                             Sejak 2018, Oetomo Lanjar Rahajeng telah memusatkan perhatiannya kepada kualitas.
                             Dengan pengalaman yang luas dalam industri ayam, kami telah mengembangkan proses produksi yang ketat untuk memastikan bahwa setiap produk yang kami hasilkan memenuhi standar rasa yang diiginkan.
                             <br /><br />
