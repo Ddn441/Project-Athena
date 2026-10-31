@@ -1,4 +1,3 @@
-import { motion } from "motion/react";
 import { cn } from "@TailwindMerge";
 
 const partnerName = [
@@ -7,10 +6,21 @@ const partnerName = [
     { id: 3, name: "Mitra Toko Hanum" },
     { id: 4, name: "Mitra Toko Nabil" },
     { id: 5, name: "Mitra Toko Rafi" },
-    { id: 6, name: "Mitra Toko Ikhsan" }
+    { id: 6, name: "Mitra Toko Ikhsan" },
+    { id: 7, name: "Mitra Toko Udin" },
+    { id: 8, name: "Mitra Toko Ida "},
+    { id: 9, name: "Mitra Toko Mustamar" },
+    { id: 10, name: "Mitra Toko Marfudin" },
+    { id: 11, name: "Mitra Toko Koko Andi" },
+    { id: 12, name: "Mitra Toko Sudarsono" },
+    { id: 13, name: "Mitra Toko Huda" },
+    { id: 14, name: "Mitra Toko Sido Mumbul" },
+    { id: 15, name: "Mitra Toko Boga" },
+    { id: 16, name: "Mitra Toko Ali" },
+    { id: 17, name: "Mitra Toko Miami" },
+    { id: 18, name: "Mitra Toko Wijaya" },
+    { id: 19, name: "Mitra Toko Mahmud" }
 ];
-// Nanti dilanjutkan input data partnerName
-// Next setel framer motion loop
 
 export default function Partner() {
     return (
@@ -38,13 +48,12 @@ export default function Partner() {
                         "md:w-80 md:h-60 md:rounded-tl-3xl md:rounded-bl-3xl"
                     )}>
                         <div className="grid grid-rows-[auto_auto] grid-flow-col p-5 gap-y-4">
-                            <h1 className="max-md:text-2xl md:text-3xl font-bold">Bermitra dengan UMKM</h1>
+                            <h1 className="max-md:text-4xl md:text-5xl font-bold">Bermitra dengan UMKM</h1>
                             <p>Kami memberdayakan UMKM, mendukung mereka dan memastikan produk kami dapat dijangkau masyarakat luas</p>
                         </div>
                     </div>
                 </div>
-                <div className={cn()}>
-
+                <div className="max-md:row-start-2 md:col-start-2">
                 </div>
             </div>
         </section>
