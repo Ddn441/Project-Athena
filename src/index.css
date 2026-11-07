@@ -19,3 +19,7 @@
     background-size: 200% 100%;
     animation: ProductTitlePageGradient 10s ease-in-out infinite;
 }
+
+.partner-swiper .swiper-wrapper {
+    transition-timing-function: linear !important;
+}
