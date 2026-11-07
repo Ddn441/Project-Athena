@@ -1,4 +1,7 @@
 import { cn } from "@TailwindMerge";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Autoplay } from "swiper/modules";
+import "swiper/css";
 
 const partnerName = [
     { id: 1, name: "Mitra Toko Malata" },
@@ -21,6 +24,18 @@ const partnerName = [
     { id: 18, name: "Mitra Toko Wijaya" },
     { id: 19, name: "Mitra Toko Mahmud" }
 ];
+
+const row = [
+    {row: 1, speed: 3500, reverse: false},
+    {row: 2, speed: 3500, reverse: true},
+    {row: 3, speed: 3500, reverse: false}
+];
+
+const chunkSize = Math.ceil(partnerName.length / row.length); // chunkSize = 7
+
+const chunk = row.map((_, index) => 
+    partnerName.slice(index * chunkSize, (index + 1) * chunkSize)
+);
 
 export default function Partner() {
     return (
@@ -54,6 +69,30 @@ export default function Partner() {
                     </div>
                 </div>
                 <div className="max-md:row-start-2 md:col-start-2">
+                    {row.map((item, index) => (
+                        <Swiper
+                            key={index}
+                            modules={[Autoplay]}
+                            speed={item.speed}
+                            slidesPerView={3}
+                            spaceBetween={35}
+                            loop
+                            allowTouchMove={false}
+                            autoplay={{
+                                delay: 0,
+                                disableOnInteraction: false,
+                                reverseDirection: item.reverse
+                            }}>
+                                <div key={index}>
+                                    {chunk[index].map((partner) => (
+                                        <SwiperSlide key={partner.id}>
+                                            <h2>{partner.name}</h2>
+                                        </SwiperSlide>
+                                    ))}
+                        </div>
+                        </Swiper>
+
+                    ))}
                 </div>
             </div>
         </section>
