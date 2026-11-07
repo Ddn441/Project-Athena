@@ -72,24 +72,23 @@ export default function Partner() {
                     {row.map((item, index) => (
                         <Swiper
                             key={index}
+                            className="partner-swiper"
                             modules={[Autoplay]}
                             speed={item.speed}
                             slidesPerView={3}
                             spaceBetween={35}
-                            loop
+                            loop={true}
                             allowTouchMove={false}
                             autoplay={{
                                 delay: 0,
                                 disableOnInteraction: false,
                                 reverseDirection: item.reverse
                             }}>
-                                <div key={index}>
-                                    {chunk[index].map((partner) => (
-                                        <SwiperSlide key={partner.id}>
-                                            <h2>{partner.name}</h2>
-                                        </SwiperSlide>
-                                    ))}
-                        </div>
+                            {chunk[index].map((partner) => (
+                                <SwiperSlide key={partner.id}>
+                                    <h2>{partner.name}</h2>
+                                </SwiperSlide>
+                            ))}
                         </Swiper>
 
                     ))}
