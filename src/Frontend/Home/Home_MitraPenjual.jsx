@@ -45,7 +45,7 @@ export default function Partner() {
 
                 //Untuk Mobile atau Ponsel
                 "max-md:grid-cols-1 max-md:grid-rows-[auto_auto]",
-                "max-md:px-3 max-md:mt-8",
+                "max-md:px-3 max-md:mt-8 max-md:gap-y-6",
 
                 //Untuk Tablet dan Desktop
                 "md:grid-cols-[auto_auto] md:grid-rows-1",
@@ -68,7 +68,7 @@ export default function Partner() {
                         </div>
                     </div>
                 </div>
-                <div className="max-md:row-start-2 md:col-start-2 min-w-0 space-y-6">
+                <div className="max-md:row-start-2 md:col-start-2 min-w-0 md:space-y-12 space-y-6 lg:space-y-12 md:mx-7 lg:mx-15">
                     {row.map((item, index) => (
                         <Swiper
                             key={index}
@@ -76,6 +76,17 @@ export default function Partner() {
                             modules={[Autoplay]}
                             speed={item.speed}
                             slidesPerView={2}
+                            breakpoints={{
+                                359: {
+                                    spaceBetween: 70
+                                },
+                                768: {
+                                    spaceBetween: 35
+                                },
+                                1025: {
+                                    slidesPerView: 4
+                                }
+                            }}
                             spaceBetween={35}
                             loop={true}
                             allowTouchMove={false}
