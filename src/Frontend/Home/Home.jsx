@@ -13,6 +13,7 @@ export default function Home () {
             <Home2 />
             <VisiMisi />
             <Partner />
+            <Footer />
         </div>
     )
 }
