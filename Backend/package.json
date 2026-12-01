@@ -12,12 +12,12 @@
   "keywords": [],
   "dependencies": {
     "cors": "^2.8.6",
-    "cross-spawn": "^7.0.6",
+    "cross-spawn": "^8.0.0",
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
-    "express-rate-limit": "^8.7.3",
+    "express-rate-limit": "^8.7.5",
     "got": "^16.2.0",
-    "mongoose": "^9.12.0"
+    "mongoose": "^9.13.1"
   },
   "devDependencies": {
     "nodemon": "^3.1.14"
