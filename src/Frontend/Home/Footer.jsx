@@ -1,5 +1,23 @@
 import { cn } from "@TailwindMerge";
 
+const footerContent = [
+    {
+        grid: 1,
+        title: "Hubungi Kami",
+        desc: "Anda dapat menghubungi kami pada kontak berikut terkait kerjasama, produk, dan informasi tambahan lainnya."
+    },
+    {
+        grid: 2,
+        title: "Lokasi",
+        desc: "Jl."
+    },
+    {
+        grid: 3,
+        title: "Tentang Kami",
+        desc: "Kami adalah perusahaan yang bergerak di bidang produksi dan distribusi ayam beku."
+    }
+]
+
 export default function Footer() {
     return (
         <footer>
@@ -13,9 +31,10 @@ export default function Footer() {
                     // Untuk Ponsel
                     "max-md:grid-rows-[1fr_2px_1fr_2px_1fr] max-md:grid-cols-1"
                 )}> 
-                
+                {footerContent.filter(item => item.grid === 1).map((item, index) => {
                 {/* GRID 1 */}
-                    <div className={cn(
+                    return (
+                    <div key={index || item.grid} className={cn(
                         //Untuk Ponsel
                         "max-md:row-start-1",
 
@@ -24,10 +43,11 @@ export default function Footer() {
                     )}>
 
                         {/* ISI KONTEN Hubungi Kami */}
+
                         <div className={cn(
                             "grid",
 
-                            "grid-rows-3",
+                            "grid-rows-[auto_1fr_1fr]",
                             
                             // Tata letak / Posisi >> Ponsel
                             "max-md:ml-4 max-md:mt-3",
@@ -36,6 +56,7 @@ export default function Footer() {
                             "md:mt-5 md:ml-3 justify-start",
                         )}>
                             <h1 className={cn(
+                                
                                 // Posisi
                                 "row-start-1",
 
@@ -43,17 +64,18 @@ export default function Footer() {
                                 "text-white",
 
                                 // Ukuran Teks & Char Font >> Ponsel
-                                "max-md:text-xl max-md:font-semibold",
+                                "max-md:text-xl max-md:font-semibold max-md:mb-4",
 
                                 // Ukuran Teks & Char Font >> Tablet dan Laptop
                                 "md:text-2xl"
-                            )}> Hubungi Kami </h1>
-                            <p className="row-start-2 text-white">Kami memprioritaskan</p>
+                            )}> {item.title}</h1>
+                            <p className="row-start-2 text-white">{item.desc}</p>
                         </div>
+                        
                         {/* ISI KONTEN Hubungi Kami */}
                     
                     </div>
-                {/* GRID 1 */}
+                    )})}
 
                 {/* GARIS PUTIH PEMISAH */}
                     <span className={cn(
